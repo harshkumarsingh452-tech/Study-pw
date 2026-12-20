@@ -15,54 +15,54 @@
   <style>
     :root {
       --chat-bg: #0b141a;
-      --chat-panel: rgba(32, 44, 51, 0.92);
+      --chat-panel: #202c33;
       --chat-border: #2a3942;
       --chat-text: #e9edef;
-      --incoming-bg: rgba(32, 44, 51, 0.88);
-      --outgoing-bg: rgba(0, 92, 75, 0.92);
+      --incoming-bg: #202c33;
+      --outgoing-bg: #005c4b;
       --accent: #00a884;
       --input-bg: #2a3942;
-      --meta-text: rgba(241, 241, 241, 0.72);
-      --date-pill-bg: rgba(24, 34, 41, 0.9);
+      --meta-text: rgba(241, 241, 241, 0.65);
+      --date-pill-bg: #182229;
       --date-pill-text: #aebac1;
     }
 
     /* THEMES */
     body.theme-ocean {
       --chat-bg: #071923;
-      --chat-panel: rgba(13, 43, 59, 0.92);
+      --chat-panel: #0d2b3b;
       --chat-border: #17445c;
       --chat-text: #e6f6ff;
-      --incoming-bg: rgba(16, 50, 69, 0.88);
-      --outgoing-bg: rgba(3, 105, 161, 0.92);
+      --incoming-bg: #103245;
+      --outgoing-bg: #0369a1;
       --accent: #0ea5e9;
       --input-bg: #143c52;
-      --date-pill-bg: rgba(14, 48, 66, 0.9);
+      --date-pill-bg: #0e3042;
       --date-pill-text: #bae6fd;
     }
     body.theme-purple {
       --chat-bg: #140f1f;
-      --chat-panel: rgba(34, 25, 54, 0.92);
+      --chat-panel: #221936;
       --chat-border: #332652;
       --chat-text: #f3e8ff;
-      --incoming-bg: rgba(40, 30, 63, 0.88);
-      --outgoing-bg: rgba(109, 40, 217, 0.92);
+      --incoming-bg: #281e3f;
+      --outgoing-bg: #6d28d9;
       --accent: #a855f7;
       --input-bg: #31254d;
-      --date-pill-bg: rgba(39, 28, 61, 0.9);
+      --date-pill-bg: #271c3d;
       --date-pill-text: #d8b4fe;
     }
     body.theme-light {
       --chat-bg: #e5ddd5;
-      --chat-panel: rgba(240, 242, 245, 0.92);
+      --chat-panel: #f0f2f5;
       --chat-border: #d1d7db;
       --chat-text: #111b21;
-      --incoming-bg: rgba(255, 255, 255, 0.9);
-      --outgoing-bg: rgba(217, 253, 211, 0.93);
+      --incoming-bg: #ffffff;
+      --outgoing-bg: #d9fdd3;
       --accent: #008069;
       --input-bg: #ffffff;
       --meta-text: #54656f;
-      --date-pill-bg: rgba(255, 255, 255, 0.92);
+      --date-pill-bg: #ffffff;
       --date-pill-text: #54656f;
     }
 
@@ -70,28 +70,9 @@
     body { background-color: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
     .app-container { width: 100%; max-width: 480px; height: 100vh; background-color: #f8fafc; position: relative; overflow: hidden; display: flex; flex-direction: column; }
 
-    /* DECOY PW SCREEN WITH STETHOSCOPE WALLPAPER */
-    #studyScreen {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      background-color: #1f2428;
-      position: relative;
-      overflow-y: auto;
-    }
-    .home-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.42;
-      pointer-events: none;
-      z-index: 0;
-    }
-    #studyScreen > *:not(.home-bg-img) { position: relative; z-index: 1; }
-
-    header { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px); padding: 12px 16px; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; }
+    /* DECOY PW SCREEN */
+    #studyScreen { flex: 1; display: flex; flex-direction: column; background: #f8fafc; overflow-y: auto; }
+    header { background: #ffffff; padding: 12px 16px; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; }
     .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .app-title { color: #1e1b4b; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
     .pw-logo { width: 30px; height: 30px; border-radius: 50%; background: #000; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 12px; }
@@ -99,30 +80,32 @@
     .search-box { flex: 1; background: #f1f1f5; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; font-size: 13px; outline: none; }
     .yt-btn { background: #dc2626; color: #fff; border: none; border-radius: 8px; padding: 0 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    main { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+    main { padding: 16px; flex: 1; }
 
-    /* HOME SCREEN QUOTE BANNER */
-    .quote-banner {
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    /* QUOTES CARD */
+    .quote-card {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #fff;
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 14px;
       margin-bottom: 12px;
-      color: #f8fafc;
+      box-shadow: 0 4px 14px rgba(30, 27, 75, 0.22);
     }
-    .quote-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #93c5fd; font-weight: 700; margin-bottom: 4px; }
-    .quote-text { font-size: 13px; font-weight: 600; line-height: 1.4; }
-    .quote-edit-row { display: flex; gap: 6px; margin-top: 8px; }
-    .quote-input { flex: 1; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 6px; padding: 6px 9px; font-size: 12px; color: #fff; outline: none; }
-    .quote-save-btn { background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 0 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .quote-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .quote-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: #c7d2fe; font-weight: 700; }
+    .quote-next-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .quote-text { font-size: 13px; line-height: 1.45; font-weight: 600; }
+    .quote-edit-row { display: flex; gap: 6px; margin-top: 10px; }
+    .quote-input { flex: 1; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); border-radius: 7px; padding: 7px 10px; font-size: 12px; color: #fff; outline: none; }
+    .quote-input::placeholder { color: rgba(255,255,255,0.65); }
+    .quote-save-btn { background: #10b981; color: #fff; border: none; border-radius: 7px; padding: 0 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .card { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px); border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 12px; cursor: pointer; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 12px; cursor: pointer; }
     .card-title { font-size: 14px; font-weight: 700; color: #1e293b; }
     .card-sub { font-size: 12px; color: #64748b; margin-top: 4px; }
 
     /* TO-DO SECTION */
-    .todo-card { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px); border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-top: 6px; }
+    .todo-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-top: 6px; }
     .todo-heading { font-size: 14px; font-weight: 800; color: #1e1b4b; margin-bottom: 10px; }
     .todo-input-row { display: flex; gap: 8px; margin-bottom: 10px; }
     .todo-input { flex: 1; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 11px; font-size: 13px; outline: none; }
@@ -133,39 +116,9 @@
     .todo-text.done { text-decoration: line-through; color: #64748b; }
     .todo-del { background: transparent; border: none; color: #dc2626; font-weight: 700; font-size: 14px; cursor: pointer; padding: 0 4px; }
 
-    /* SECRET CHAT SCREEN WITH DEDICATED FULL IMAGE LAYER */
-    #chatScreen {
-      display: none;
-      flex-direction: column;
-      height: 100%;
-      background-color: var(--chat-bg);
-      color: var(--chat-text);
-      position: relative;
-      overflow: hidden;
-    }
-    .chat-theme-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .chat-theme-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(rgba(11, 20, 26, 0.28), rgba(11, 20, 26, 0.42));
-      pointer-events: none;
-      z-index: 1;
-    }
-    #chatScreen > *:not(.chat-theme-img):not(.chat-theme-scrim) {
-      position: relative;
-      z-index: 2;
-    }
-
-    .chat-header { background: var(--chat-panel); backdrop-filter: blur(6px); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--chat-border); }
+    /* SECRET CHAT SCREEN */
+    #chatScreen { display: none; flex-direction: column; height: 100%; background-color: var(--chat-bg); color: var(--chat-text); position: relative; }
+    .chat-header { background: var(--chat-panel); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--chat-border); position: relative; z-index: 10; }
     .chat-user { font-size: 15px; font-weight: 600; color: var(--chat-text); }
     .status-text { font-size: 11px; color: var(--accent); }
     .status-text.offline { color: #f59e0b; }
@@ -180,7 +133,7 @@
       position: absolute;
       top: 42px;
       right: 0;
-      min-width: 190px;
+      min-width: 200px;
       background: var(--chat-panel);
       border: 1px solid var(--chat-border);
       border-radius: 10px;
@@ -206,7 +159,18 @@
     .dropdown-item:hover { background: rgba(128,128,128,0.15); }
     .dropdown-item.danger { color: #f87171; }
 
-    .messages-area { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: transparent; }
+    .messages-area {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: var(--chat-bg);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
     #messagesList { display: flex; flex-direction: column; gap: 10px; }
 
     /* WHATSAPP DATE DIVIDER */
@@ -241,7 +205,7 @@
     .msg-row { display: flex; flex-direction: column; max-width: 82%; cursor: pointer; }
     .incoming { align-self: flex-start; }
     .outgoing { align-self: flex-end; }
-    .msg-bubble { padding: 8px 12px; border-radius: 8px; font-size: 14px; word-break: break-word; position: relative; color: var(--chat-text); backdrop-filter: blur(4px); }
+    .msg-bubble { padding: 8px 12px; border-radius: 8px; font-size: 14px; word-break: break-word; position: relative; color: var(--chat-text); box-shadow: 0 1px 2px rgba(0,0,0,0.22); }
     .incoming .msg-bubble { background-color: var(--incoming-bg); }
     .outgoing .msg-bubble { background-color: var(--outgoing-bg); }
     .deleted-msg { font-style: italic; opacity: 0.6 !important; }
@@ -254,7 +218,7 @@
     .tick.read { color: #53bdeb; }
 
     /* INPUT BAR & ATTACH MENU */
-    .input-bar { padding: 8px; background: var(--chat-panel); backdrop-filter: blur(6px); display: flex; gap: 6px; align-items: center; border-top: 1px solid var(--chat-border); }
+    .input-bar { padding: 8px; background: var(--chat-panel); display: flex; gap: 6px; align-items: center; border-top: 1px solid var(--chat-border); position: relative; z-index: 10; }
     .input-bar input[type="text"] { flex: 1; min-width: 0; background: var(--input-bg); border: 1px solid var(--chat-border); padding: 10px 14px; border-radius: 20px; color: var(--chat-text); font-size: 14px; outline: none; }
     .icon-btn { background: var(--accent); border: none; color: #fff; min-width: 36px; height: 36px; border-radius: 50%; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .icon-btn.soft { background: var(--input-bg); color: var(--chat-text); border: 1px solid var(--chat-border); }
@@ -352,9 +316,8 @@
 
   <div class="app-container">
 
-    <!-- DECOY PW SCREEN (HOME WALLPAPER + QUOTE) -->
+    <!-- DECOY PW SCREEN -->
     <div id="studyScreen">
-      <img src="1000358852.jpg" alt="Stethoscope Wallpaper" class="home-bg-img">
       <header>
         <div class="top-bar">
           <div class="app-title"><div class="pw-logo">PW</div> PHYSICS WALLAH PLANNER</div>
@@ -372,19 +335,22 @@
         </div>
       </header>
       <main>
-        <!-- QUOTE ON HOME SCREEN -->
-        <div class="quote-banner">
-          <div class="quote-label">🩺 Daily Quote</div>
-          <div id="homeQuoteText" class="quote-text">"Working hard to be a doctor — every late night writes your future."</div>
+        <!-- DAILY QUOTES -->
+        <div class="quote-card">
+          <div class="quote-top">
+            <span class="quote-label">✨ Daily Quote</span>
+            <button type="button" class="quote-next-btn" onclick="nextQuote()">Next Quote</button>
+          </div>
+          <div id="quoteText" class="quote-text">"Consistency beats intensity — one chapter a day builds a doctor."</div>
           <div class="quote-edit-row">
             <input
               id="quoteInput"
               type="text"
-              placeholder="Apna quote yahan likhein..."
+              placeholder="Apna quote likhein..."
               class="quote-input"
-              onkeydown="if(event.key==='Enter') saveHomeQuote()"
+              onkeydown="if(event.key==='Enter') saveCustomQuote()"
             >
-            <button type="button" class="quote-save-btn" onclick="saveHomeQuote()">Save</button>
+            <button type="button" class="quote-save-btn" onclick="saveCustomQuote()">Save</button>
           </div>
         </div>
 
@@ -409,11 +375,8 @@
       </main>
     </div>
 
-    <!-- SECRET CHAT SCREEN (FULL IMAGE THEME) -->
+    <!-- SECRET CHAT SCREEN -->
     <div id="chatScreen">
-      <img src="1000358851.jpg" alt="Secret Chat Theme" class="chat-theme-img">
-      <div class="chat-theme-scrim"></div>
-
       <div class="chat-header">
         <div>
           <div id="displayNick" class="chat-user">Me</div>
@@ -422,6 +385,8 @@
         <div class="header-actions">
           <button type="button" class="menu-btn" onclick="toggleOptionsMenu(event)" title="Menu">⋮</button>
           <div id="optionsMenu" class="dropdown-menu">
+            <button type="button" class="dropdown-item" onclick="triggerWallpaperUpload()">🖼️ Set Wallpaper</button>
+            <button type="button" id="removeWallpaperBtn" class="dropdown-item" style="display:none;" onclick="removeWallpaper()">🗑️ Remove Wallpaper</button>
             <button type="button" class="dropdown-item" onclick="openThemeModal()">🎨 Change Theme</button>
             <button type="button" class="dropdown-item danger" onclick="lockApp()">🔒 Lock App</button>
           </div>
@@ -443,6 +408,7 @@
       </div>
 
       <div class="input-bar">
+        <input type="file" id="wallpaperInput" accept="image/*" style="display: none;" onchange="handleWallpaperUpload(event)">
         <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
         <input type="file" id="gifInput" accept="image/gif" style="display: none;" onchange="handleGifUpload(event)">
         <input type="file" id="videoInput" accept="video/*" style="display: none;" onchange="handleVideoUpload(event)">
@@ -524,11 +490,44 @@
     const QUEUE_KEY = "pw_offline_queue_v1";
     const TODO_KEY = "pw_todos_v1";
     const THEME_KEY = "pw_chat_theme_v1";
-    const QUOTE_KEY = "pw_home_quote_v1";
+    const WALLPAPER_KEY = "pw_chat_wallpaper_v1";
+    const QUOTE_KEY = "pw_custom_quote_v1";
     const PAGE_SIZE = 50;
     const MAX_GIF_BYTES = 1.5 * 1024 * 1024;
     const MAX_VIDEO_BYTES = 3 * 1024 * 1024;
     const MAX_FILE_BYTES = 3 * 1024 * 1024;
+
+    const DEFAULT_QUOTES = [
+      "Consistency beats intensity — one chapter a day builds a doctor.",
+      "Revise today's NCERT lines before tomorrow's alarm rings.",
+      "Small PYQ sets now save huge panic in the exam hall.",
+      "Discipline is choosing your future over a five-minute scroll."
+    ];
+    let quoteIndex = 0;
+
+    function loadQuote() {
+      const saved = localStorage.getItem(QUOTE_KEY);
+      if (saved) {
+        document.getElementById("quoteText").textContent = `"${saved}"`;
+      }
+    }
+
+    function nextQuote() {
+      quoteIndex = (quoteIndex + 1) % DEFAULT_QUOTES.length;
+      const q = DEFAULT_QUOTES[quoteIndex];
+      localStorage.setItem(QUOTE_KEY, q);
+      document.getElementById("quoteText").textContent = `"${q}"`;
+    }
+
+    function saveCustomQuote() {
+      const input = document.getElementById("quoteInput");
+      const val = input.value.trim();
+      if (!val) return;
+      localStorage.setItem(QUOTE_KEY, val);
+      document.getElementById("quoteText").textContent = `"${val}"`;
+      input.value = "";
+    }
+    loadQuote();
 
     const myName = localStorage.getItem("simple_nick") || "Me";
     let selectedMsgId = null;
@@ -551,25 +550,74 @@
     let cameraRotation = 0; // 0, 90, 180, 270
     let cameraFlipX = true;
 
-    /* HOME SCREEN QUOTE */
-    function loadHomeQuote() {
-      const saved = localStorage.getItem(QUOTE_KEY);
-      if (saved) {
-        document.getElementById("homeQuoteText").textContent = saved;
+    /* WALLPAPER LOGIC */
+    function applyWallpaper(dataUrl) {
+      const area = document.getElementById("messageContainer");
+      const removeBtn = document.getElementById("removeWallpaperBtn");
+      if (dataUrl) {
+        area.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.22), rgba(0,0,0,0.22)), url("${dataUrl}")`;
+        if (removeBtn) removeBtn.style.display = "flex";
+      } else {
+        area.style.backgroundImage = "none";
+        if (removeBtn) removeBtn.style.display = "none";
       }
     }
 
-    function saveHomeQuote() {
-      const input = document.getElementById("quoteInput");
-      const val = input.value.trim();
-      if (!val) return;
-      localStorage.setItem(QUOTE_KEY, val);
-      document.getElementById("homeQuoteText").textContent = val;
-      input.value = "";
+    function triggerWallpaperUpload() {
+      closeAllPopups();
+      document.getElementById("wallpaperInput").click();
     }
-    loadHomeQuote();
 
-    /* FIREBASE PUSH KEY -> TIMESTAMP */
+    function handleWallpaperUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        alert("Valid photo select karo!");
+        e.target.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxDim = 900;
+          let width = img.width;
+          let height = img.height;
+          if (width > height && width > maxDim) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else if (height > maxDim) {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          const compressed = canvas.toDataURL("image/jpeg", 0.72);
+          try {
+            localStorage.setItem(WALLPAPER_KEY, compressed);
+            applyWallpaper(compressed);
+          } catch (err) {
+            alert("Wallpaper save nahi ho paaya (storage full).");
+          }
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+
+    function removeWallpaper() {
+      closeAllPopups();
+      try { localStorage.removeItem(WALLPAPER_KEY); } catch (e) {}
+      applyWallpaper(null);
+    }
+
+    applyWallpaper(localStorage.getItem(WALLPAPER_KEY));
+
+    /* FIREBASE PUSH KEY -> TIMESTAMP (PURANI CHATS KI ASLI DATE KE LIYE) */
     const PUSH_CHARS = "-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
     function pushIdToTimestamp(pushId) {
       if (!pushId || typeof pushId !== "string" || pushId.length < 8) return null;
@@ -587,7 +635,7 @@
       return time;
     }
 
-    /* DATE HELPERS */
+    /* DATE HELPERS (WHATSAPP STYLE) */
     function getDateKey(dateObj = new Date()) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, "0");
@@ -832,6 +880,7 @@
       document.getElementById("displayNick").innerText = myName;
       document.getElementById('studyScreen').style.display = 'none';
       document.getElementById('chatScreen').style.display = 'flex';
+      applyWallpaper(localStorage.getItem(WALLPAPER_KEY));
       initChat();
     }
 
@@ -855,7 +904,7 @@
       listenMessages();
     }
 
-    /* LOCAL CACHE */
+    /* LOCAL CACHE (FOR OFFLINE READING) */
     function loadFromCache() {
       try {
         const raw = localStorage.getItem(CACHE_KEY);
@@ -1159,7 +1208,7 @@
       reader.readAsDataURL(fileOrBlob);
     }
 
-    /* CAMERA HANDLING LOGIC */
+    /* CAMERA HANDLING LOGIC (FRONT + BACK FLIP, ROTATE & MIRROR) */
     function applyCameraPreviewTransform() {
       const videoEl = document.getElementById('cameraView');
       const scaleX = cameraFlipX ? -1 : 1;
